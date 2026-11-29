@@ -189,7 +189,7 @@ All numbers below are from the project testbed (Mininet + ONOS 2.7.0, OpenFlow 1
 |--------|--------------|---------------|-------------------------|
 | SDN layer targeted | Host ARP cache (L2); also host table | Control-plane flow table (ONOS REST API) | Controller host-tracking table |
 | Attacker privilege | LAN host, no controller access | LAN host **+ ONOS REST credentials** | LAN host, no controller access |
-| Time to success | A few seconds | **0.09 s** (two REST calls, HTTP 201) | A few seconds |
+| Time to success | A few seconds | **0.170 s** (two REST calls, HTTP 201) | A few seconds |
 | Means | Continuous forged ARP replies | Two OpenFlow rules via the controller | Continuous forged ARP + identity spoof |
 | Control-plane corruption | Host table poisoned as a side effect | Two permanent flows on the switch | Victim's host entry relocated to the attacker |
 | Interception | 100% (bidirectional) | 100% (20/20 DNS queries) | 100% (full MitM; real victim 0%) |
@@ -199,7 +199,7 @@ All numbers below are from the project testbed (Mininet + ONOS 2.7.0, OpenFlow 1
 **Selected per-attack metrics**
 
 - **ARP:** RTT ≈4.1 ms → ≈4.8 ms under attack; TTL 64→63; two forged replies per 2-second cycle.
-- **DNS:** flow install 0.090 s; 22 packets carried per flow during the test; controller cost 0.66% CPU / 931.6 MiB RAM (no `PACKET_IN` storm); 20/20 queries steered.
+- **DNS:** flow install 0.170 s; 22 packets carried per flow during the test; controller cost 1.91% CPU / 866.6 MiB RAM (no `PACKET_IN` storm); 20/20 queries steered.
 - **Host-location:** TTL 64→63; one forged frame per 2 s (negligible controller cost); 5/5 server→victim pings delivered to the attacker, 0 to the real victim.
 
 ---

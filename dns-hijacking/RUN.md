@@ -170,7 +170,7 @@ python3 push_dns_hijack.py --dry-run     # verify host discovery from ONOS
 time python3 push_dns_hijack.py          # install via the ONOS REST API (times the attack)
 ```
 Both flows should return `HTTP 201`. (Discovery needs `pingall` from Step 2.) The
-`time` line gives the "time taken for attack" metric (~0.09 s).
+`time` line gives the "time taken for attack" metric (~0.17 s).
 
 ### Step 6 — Confirm the man-in-the-middle
 
