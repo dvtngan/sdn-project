@@ -61,8 +61,7 @@ sdn-project/
 │   │   ├── dns_restore.sh             # Fallback: remove the ovs-ofctl flows
 │   │   ├── dnsmasq-legit.conf         # Real resolver config (host srv)
 │   │   └── dnsmasq-proxy.conf         # Attacker proxy config (host h3) — forwards + tampers one record
-│   ├── RUN.md                         # Step-by-step run guide
-│   └── REPORT_M3_DNS_MITM.md          # Detailed write-up of the DNS MitM
+│   └── RUN.md                         # Step-by-step run guide
 │
 └── host-location-hijacking/           # Attack 3 — host-location hijacking (MitM)
     ├── hlh_topo.py                    # Testbed (3 LANs + router; attacker on the victim's switch)
