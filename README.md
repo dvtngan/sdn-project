@@ -161,7 +161,7 @@ python3 scripts/remove_dns_hijack.py           # clean up (HTTP 204)
 
 **Verify:** `intranet.lab.example` still resolves to the real `10.0.30.90` but relayed through the attacker, while `www.lab.example` is altered to `10.6.6.66`. The **real server's log** shows the query arriving from the attacker (10.0.10.13), not the victim - the fingerprint that distinguishes a MitM from a redirect.
 
-### Attack 3 - Host-Location Hijacking → [`host-location-hijacking/README.md`](host-location-hijacking/README.md)
+### Attack 3 - Host-Location Hijacking → [`host-location-hijacking/RUN.md`](host-location-hijacking/RUN.md)
 
 ONOS fills its host-tracking table from the source addresses of packets it sees, without verifying them. The attacker (on the victim's switch `s1`) sends a packet whose source MAC is the victim's, so ONOS believes the victim moved to the attacker's port and delivers the victim's traffic there. The attacker also adopts the victim's MAC/IP to receive and answer that traffic — a full MitM.
 
